@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>436th Contracting Squadron Booster Club</title>
+  <style>
+    :root {
+      --primary-blue: #14356b;
+      --navy-dark: #0b1f42;
+      --accent-gold: #f4c430;
+      --steel-gray: #4b586e;
+      --light-bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--light-bg);
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--navy-dark);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--accent-gold);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-logo {
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-gold);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(180deg, var(--navy-dark) 0%, var(--primary-blue) 100%);
+      color: #ffffff;
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .hero-emblem {
+      max-width: 180px;
+      width: 100%;
+      height: auto;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      margin-bottom: 1.75rem;
+    }
+
+    .disclaimer-banner {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid var(--accent-gold);
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      text-align: left;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* General Layout */
+    .main-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 50px;
+      height: 4px;
+      background-color: var(--accent-gold);
+      margin-top: 0.4rem;
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      color: var(--primary-blue);
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #fef3c7;
+      color: #92400e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Leadership Table */
+    .table-container {
+      overflow-x: auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--navy-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    td {
+      font-size: 0.95rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    td a:hover {
+      text-decoration: underline;
+    }
+
+    /* Governance Section */
+    .governance-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .governance-item {
+      background: var(--card-bg);
+      border-left: 4px solid var(--steel-gray);
+      padding: 1rem 1.25rem;
+      border-radius: 0 6px 6px 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .governance-item strong {
+      color: var(--navy-dark);
+    }
+
+    /* Contact Details */
+    .contact-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .contact-item h4 {
+      font-size: 1.1rem;
+      color: var(--primary-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-item p {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--navy-dark);
+      color: #94a3b8;
+      padding: 2.5rem 1.5rem;
+      font-size: 0.85rem;
+      border-top: 3px solid var(--accent-gold);
+    }
+
+    .footer-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .footer-container p {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand-group">
+        <!-- Update src to the location where you host your image -->
+        <img src="Logo (No Embroid).png" alt="436th CONS Booster Club Emblem" class="brand-logo" onerror="this.style.display='none'">
+        <span class="brand-title">436 CONS Booster Club</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#donations">Use of Funds</a></li>
+          <li><a href="#governance">Governance</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section id="home" class="hero">
+    <div class="hero-container">
+      <!-- Squadron Patch / Mascot Graphic -->
+      <img src="Logo (No Embroid).png" alt="436th Contracting Squadron Booster Club Patch" class="hero-emblem" onerror="this.style.display='none'">
+      <h1>436th Contracting Squadron Booster Club</h1>
+      <p>Serving those who support the mission at Dover Air Force Base, Delaware.</p>
+      
+      <div class="disclaimer-banner">
+        <strong>Official Notice:</strong> The 436th Contracting Squadron Booster Club is a private organization. It is not part of the Department of Defense or any of its components and has no governmental status under AFI 34-223.
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-container">
+
+    <!-- About & Mission Section -->
+    <section id="about">
+      <h2 class="section-title">About Our Mission</h2>
+      <p class="section-subtitle">Fostering esprit de corps, unit cohesion, and support for service members and families.</p>
+      
+      <div class="grid-3">
+        <div class="card">
+          <h3>Morale & Cohesion</h3>
+          <p>We sponsor squadron events, family picnics, and team-building activities designed to relieve operational stress and build camaraderie among our personnel.</p>
+        </div>
+        <div class="card">
+          <h3>Service Recognition</h3>
+          <p>We fund quarterly and annual awards recognizing the outstanding achievements of military airmen and civilian contracting professionals.</p>
+        </div>
+        <div class="card">
+          <h3>Family Readiness</h3>
+          <p>We provide emergency relief tokens, welcome packages for incoming families, and support resources for families of deployed airmen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="leadership">
+      <h2 class="section-title">Executive Board & Officers</h2>
+      <p class="section-subtitle">Elected officers providing transparent governance and program management.</p>
+      
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Officer Name</th>
+              <th>Official Contact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>President</strong></td>
+              <td>[Insert Rank & Name]</td>
+              <td><a href="mailto:president.436consbooster@gmail.com">president.436consbooster@gmail.com</a></td>
+            </tr>
+            <tr>
+              <td><strong>Vice President</strong></td>
+              <td>[Insert Rank & Name]</td>
+              <td><a href="mailto:vp.436consbooster@gmail.com">vp.436consbooster@gmail.com</a></td>
+            </tr>
+            <tr>
+              <td><strong>Treasurer</strong></td>
+              <td>[Insert Rank & Name]</td>
+              <td><a href="mailto:treasurer.436consbooster@gmail.com">treasurer.436consbooster@gmail.com</a></td>
+            </tr>
+            <tr>
+              <td><strong>Secretary</strong></td>
+              <td>[Insert Rank & Name]</td>
+              <td><a href="mailto:secretary.436consbooster@gmail.com">secretary.436consbooster@gmail.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Donation Programs Section -->
+    <section id="donations">
+      <h2 class="section-title">How Donations Are Utilized</h2>
+      <p class="section-subtitle">Donor contributions directly support these planned unit programs and events.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge">Annual Program</span>
+          <h3>Annual Awards Banquet & Holiday Gala</h3>
+          <p>Subsidizes ticket pricing for junior enlisted airmen ($E-1$ through $E-4$) so that cost is never a barrier to celebrating service alongside their peers.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge">Deployment Support</span>
+          <h3>Deployed Member Care Packages</h3>
+          <p>Funds care packages, mailing supplies, and seasonal gift parcels sent directly to members stationed downrange in support of global mobility operations.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge">Unit Morale</span>
+          <h3>Morale, Welfare, & Recreation (MWR) Days</h3>
+          <p>Supplies food, refreshments, pavilion rentals, and family-friendly recreation activities for squadron sports and resiliency days.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge">Professional Growth</span>
+          <h3>Professional Development & Mentorship</h3>
+          <p>Supports symposiums, workshop refreshments, and resource materials aimed at developing military and civilian career acquisition skills.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Governance & Compliance -->
+    <section id="governance">
+      <h2 class="section-title">Governance & Compliance</h2>
+      <p class="section-subtitle">Operating with full financial accountability and military compliance.</p>
+
+      <ul class="governance-list">
+        <li class="governance-item">
+          <strong>AFI 34-223 Compliance:</strong> We are organized and function as a private organization in strict accordance with Department of the Air Force Instruction 34-223 (<em>Private Organizations Program</em>) and Dover Air Force Base regulations.
+        </li>
+        <li class="governance-item">
+          <strong>Fiduciary Dual-Custody:</strong> All bank accounts, expenditures, and financial ledgers undergo dual-signature authorization and regular reconciliations.
+        </li>
+        <li class="governance-item">
+          <strong>Gift Letters & Acknowledgment:</strong> Formal letters of appreciation and donor confirmation records are issued for corporate and private contributions.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Contact & Inquiries -->
+    <section id="contact">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-subtitle">Get in touch for donor confirmation, questions, or verification paperwork.</p>
+
+      <div class="contact-box">
+        <div class="contact-item">
+          <h4>Email Inquiries</h4>
+          <p>Primary: <a href="mailto:436consboosterclub@gmail.com" style="color: var(--primary-blue); font-weight: 500;">436consboosterclub@gmail.com</a></p>
+          <p>President: <a href="mailto:president.436consbooster@gmail.com" style="color: var(--primary-blue);">president.436consbooster@gmail.com</a></p>
+        </div>
+
+        <div class="contact-item">
+          <h4>Mailing Address</h4>
+          <p>436th Contracting Squadron Booster Club<br>
+          Attn: Booster Club President<br>
+          639 Atlantic Street<br>
+          Dover AFB, DE 19902</p>
+        </div>
+
+        <div class="contact-item">
+          <h4>Location & Base Info</h4>
+          <p>Dover Air Force Base, DE<br>
+          436th Airlift Wing<br>
+          Air Mobility Command</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer>
+    <div class="footer-container">
+      <p>&copy; 2025 436th Contracting Squadron Booster Club. All rights reserved.</p>
+      <p>This website is maintained solely by the 436 CONS Booster Club and does not represent the official views of the United States Air Force or Dover Air Force Base.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
